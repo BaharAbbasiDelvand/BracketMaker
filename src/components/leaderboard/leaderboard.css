@@ -1,14 +1,50 @@
+.standings-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(4px);
+    animation: standings-fade 0.2s ease;
+}
+
 .standings {
+    position: relative;
     width: 100%;
     max-width: 560px;
-    margin: 40px auto 0;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
     padding: 28px 26px 26px;
     border-radius: 24px;
     background: #ffffff;
     border: 1px solid rgba(148, 163, 184, 0.2);
-    box-shadow: 0 30px 70px -40px rgba(100, 116, 139, 0.95);
+    box-shadow: 0 40px 90px -30px rgba(15, 23, 42, 0.75);
     text-align: center;
-    animation: standings-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: standings-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.standings__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.standings__close:hover {
+    color: #64748b;
+    background: #f1f5f9;
 }
 
 .standings__head {
@@ -260,11 +296,20 @@
 @keyframes standings-rise {
     from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(16px) scale(0.97);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes standings-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }
 

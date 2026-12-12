@@ -5,7 +5,7 @@ import Leaderboard from "../../components/leaderboard/Leaderboard";
 import SaveShareBar from "../../components/share/SaveShareBar";
 import HomeLink from "../../components/nav/HomeLink";
 import { useSeedStore } from "../../lib/seeds-zustand";
-import { Sprout } from "lucide-react";
+import { Sprout, Trophy } from "lucide-react";
 import "./round-robin.css";
 
 type Matchup = {
@@ -28,6 +28,7 @@ const RoundRobin = ({ initial }: Props) => {
     const [matchups, setMatchups] = useState<Matchup[] | null>(
         initial?.matchups ?? null
     );
+    const [showStandings, setShowStandings] = useState(false);
     const { seeds, setInvalidIndexes, setSeeds } = useSeedStore();
 
     useEffect(() => {
@@ -63,6 +64,13 @@ const RoundRobin = ({ initial }: Props) => {
         );
     };
     const allMatchupsVoted = matchups?.every((m) => m.winner) ?? false;
+
+    useEffect(() => {
+        if (allMatchupsVoted) {
+            setShowStandings(true);
+        }
+    }, [allMatchupsVoted]);
+
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             const activeEl = document.activeElement;
@@ -176,8 +184,23 @@ const RoundRobin = ({ initial }: Props) => {
 
                     <MatchupDeck matchups={matchups} onVote={handleVote} />
 
-                    {allMatchupsVoted && (
-                        <Leaderboard seeds={seeds} matchups={matchups} />
+                    {allMatchupsVoted && !showStandings && (
+                        <button
+                            type="button"
+                            className="rr-view-standings"
+                            onClick={() => setShowStandings(true)}
+                        >
+                            <Trophy size={17} strokeWidth={2.3} />
+                            View standings
+                        </button>
+                    )}
+
+                    {allMatchupsVoted && showStandings && (
+                        <Leaderboard
+                            seeds={seeds}
+                            matchups={matchups}
+                            onClose={() => setShowStandings(false)}
+                        />
                     )}
                 </>
             )}

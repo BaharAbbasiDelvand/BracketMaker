@@ -114,3 +114,26 @@
     gap: 18px;
     margin-top: 10px;
 }
+
+.rr-view-standings {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 12px 24px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(120deg, #f59e0b 0%, #f97316 100%);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 16px 30px -16px rgba(249, 115, 22, 0.9);
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.rr-view-standings:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}

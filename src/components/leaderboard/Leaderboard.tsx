@@ -1,5 +1,5 @@
-import React from "react";
-import { Crown, Medal, Trophy } from "lucide-react";
+import React, { useEffect } from "react";
+import { Crown, Medal, Trophy, X } from "lucide-react";
 import "./leaderboard.css";
 
 type Matchup = {
@@ -12,6 +12,7 @@ type Matchup = {
 type Props = {
     seeds: string[];
     matchups: Matchup[];
+    onClose: () => void;
 };
 
 type Standing = {
@@ -23,7 +24,18 @@ type Standing = {
     rank: number;
 };
 
-const Leaderboard: React.FC<Props> = ({ seeds, matchups }) => {
+const Leaderboard: React.FC<Props> = ({ seeds, matchups, onClose }) => {
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                onClose();
+            }
+        };
+
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [onClose]);
+
     const computeStandings = (): Standing[] => {
         const players = Array.from(
             new Set(seeds.map((s) => s.trim()).filter((s) => s !== ""))
@@ -124,8 +136,27 @@ const Leaderboard: React.FC<Props> = ({ seeds, matchups }) => {
     const decided = matchups.filter((m) => m.winner).length;
 
     return (
-        <div className="standings">
-            <div className="standings__head">
+        <div
+            className="standings-overlay"
+            role="presentation"
+            onClick={onClose}
+        >
+            <div
+                className="standings"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Final standings"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <button
+                    type="button"
+                    className="standings__close"
+                    onClick={onClose}
+                    aria-label="Close standings"
+                >
+                    <X size={18} strokeWidth={2.4} />
+                </button>
+                <div className="standings__head">
                 <span className="standings__badge">
                     <Trophy size={20} strokeWidth={2.2} />
                 </span>
@@ -194,7 +225,8 @@ const Leaderboard: React.FC<Props> = ({ seeds, matchups }) => {
                         </span>
                     </li>
                 ))}
-            </ol>
+                </ol>
+            </div>
         </div>
     );
 };
